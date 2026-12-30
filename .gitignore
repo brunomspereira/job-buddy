@@ -1,0 +1,5 @@
+# Your CV, answers and history stay on your computer.
+my-data/*
+!my-data/README.md
+.DS_Store
+__pycache__/

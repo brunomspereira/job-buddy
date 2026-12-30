@@ -1,0 +1,31 @@
+{
+ "roles": ["customer success manager", "customer support specialist", "account manager"],
+ "skills": ["Zendesk", "HubSpot", "onboarding", "Excel", "Spanish"],
+ "contracts": ["full-time", "part-time", "b2b"],
+ "country": "ES",
+ "accepted_locations": ["Spain", "Madrid", "Europe", "EU", "EMEA"],
+ "exclude_title_words": ["intern", "director"],
+ "skip_companies": ["Example Company I Already Applied To"],
+ "max_years_asked": 5,
+ "max_age_days": 30,
+ "shortlist_size": 70,
+ "application": {
+  "name": "Alex Example",
+  "email": "alex@example.com",
+  "phone": "Only where a form requires it. Ask me for the number",
+  "based_in": "Madrid, Spain",
+  "work_rights": "Can work in the EU, no sponsorship needed",
+  "earliest_start": "One month's notice",
+  "salary_expectation": "EUR 35,000-40,000 per year",
+  "salary_minimum": "EUR 32,000 per year",
+  "freelance_rate": "",
+  "links": ["https://linkedin.com/in/example"],
+  "cv": "my-data/cv.pdf",
+  "cv_freelance": "",
+  "recommendation_letter": "",
+  "pronouns": "Ask me",
+  "diversity_questions": "Leave blank",
+  "ai_tools_example": "",
+  "accounts": "Skip jobs that need me to create an account"
+ }
+}
