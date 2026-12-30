@@ -25,6 +25,8 @@ You don't need to know how to code. You talk to Claude in normal sentences, and 
 
 It also uses Python, a free program that many computers already have. If yours doesn't, Claude will help you install it.
 
+**On Windows?** The job search has been tested there, but the full process with the Claude app and Chrome has only been tried on a Mac so far. If something doesn't work, please open an issue.
+
 ## Set it up
 
 1. On this page, click the green **Code** button, then **Download ZIP**.
