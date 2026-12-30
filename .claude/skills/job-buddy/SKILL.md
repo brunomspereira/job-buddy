@@ -23,7 +23,8 @@ If `my-data/profile.json` exists, confirm in one line that it's still right and 
 
 1. Find the CV in `my-data/`. If there is none, ask the user to put it there as a PDF. Files elsewhere may not be attachable in the browser. If there are several, read them all, choose one and say why.
 2. Read it, then ask for everything the CV doesn't answer, in one go:
-   - job titles, remote/hybrid/on-site, contract types, country and acceptable locations
+   - **what they want to do next**, which may differ from what the CV shows. Suggest titles from the CV, then ask which other roles interest them, such as a move into product or AI
+   - remote/hybrid/on-site, contract types, country and acceptable locations
    - salary range and the lowest they'd accept, freelance rate if relevant, start date
    - right to work and whether they need sponsorship
    - phone: when it may be given out
@@ -31,7 +32,7 @@ If `my-data/profile.json` exists, confirm in one line that it's still right and 
    - a real example of using AI tools at work, since many forms ask
    - **companies they've already applied to or are interviewing with**; put these in `skip_companies`
    - whether they accept forms that need an account
-3. Write `my-data/profile.json` using `profile.example.json` as the template. Keep every key. `country` is a two-letter code. `roles` works best with several spellings of each title.
+3. Write `my-data/profile.json` using `profile.example.json` as the template. Keep every key. `country` is a two-letter code. `roles` is what they want, not only what they've done, and works best with several spellings of each title. Check that `exclude_title_words` doesn't hide a wanted role: "manager" would hide every product manager job.
 
 ## 2. Search
 
@@ -47,6 +48,8 @@ Open each candidate, starting from its listing `url`, and follow it to the emplo
 - need an account, if the user doesn't want those
 - have a must-have the CV doesn't meet
 - are not open to the user's country, or pay below their minimum. Trust the ad's own text over the board's location label; they sometimes disagree
+
+If the user listed different kinds of roles, include some of each and group them. For a role the CV doesn't directly show, say honestly how strong the match is and which experience carries over. Letters for those roles should build on that experience without claiming the job title.
 
 Then show 10 to 15 jobs in a numbered table: title, company, location, contract, pay, why it fits, anything to know, the listing link and the board it came from. Ask which to apply for.
 

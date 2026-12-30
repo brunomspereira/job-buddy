@@ -106,6 +106,13 @@ def score(j, p):
     over = 15 if years(j) > p["max_years_asked"] else 0
     return round(50 * title + 40 * skills + 10 * fresh - over), hits
 
+def shortlist(jobs, p):
+    """The best matches overall, plus up to 5 per listed role, so a career change isn't buried under the user's old field."""
+    ranked = sorted(jobs, key=lambda j: -j["score"])
+    keep = {id(j) for j in ranked[:p["shortlist_size"]]}
+    for r in p["roles"]: keep |= {id(j) for j in [j for j in ranked if has(r, j["title"])][:5]}
+    return [j for j in ranked if id(j) in keep]
+
 def search():
     if not (DATA / "profile.json").exists(): sys.exit("No my-data/profile.json yet. Copy profile.example.json there and fill it in.")
     p = json.loads((DATA / "profile.json").read_text(encoding="utf-8"))
@@ -126,7 +133,7 @@ def search():
                 if why: dropped[why] = dropped.get(why, 0) + 1; continue
                 j["score"], j["matched"] = score(j, p)
                 jobs.setdefault((j["company"].lower(), j["title"].lower()), j)
-    top = sorted(jobs.values(), key=lambda j: -j["score"])[:p["shortlist_size"]]
+    top = shortlist(jobs.values(), p)
     (DATA / "shortlist.json").write_text(json.dumps(top, indent=1, ensure_ascii=False), encoding="utf-8")
     print("fetched", counts, "| dropped", dropped, "| kept", len(jobs))
     for n, j in enumerate(top, 1):
@@ -152,6 +159,8 @@ def test():
     assert contract("Intern") == "internship" and contract("", "International Lead") == "unknown"
     assert score(mk(), p)[0] > score(mk(title="Chef", desc="Good google"), p)[0]
     assert years(mk(desc="8+ years of Go")) == 8 and score(mk(), p)[0] - score(mk(desc="Go and C++. 8+ years"), p)[0] == 15
+    js = [dict(title=t, score=s) for t, s in (("Backend Engineer", 90), ("Backend Engineer", 80), ("Product Manager", 40), ("Chef", 30))]
+    assert [j["score"] for j in shortlist(js, dict(shortlist_size=1, roles=["product manager"]))] == [90, 40]
     print("ok")
 
 if __name__ == "__main__":

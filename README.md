@@ -40,6 +40,7 @@ Claude takes it from there. It asks before doing certain things, such as running
 ## Things you can say
 
 - "Find me remote marketing jobs in Spain"
+- "I'm a developer, but I'd also like to see product manager jobs"
 - "Apply to 1, 4 and 7"
 - "Skip number 3, I've already applied there"
 - "Don't give out my phone number unless a form insists"
