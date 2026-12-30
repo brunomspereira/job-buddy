@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/job-buddy.gif" width="420" alt="A single flowing ink line draws a CV, folds into a paper plane that flies off, then settles into a tick inside a circle">
+  <img src="assets/job-buddy.webp" width="420" alt="A single flowing ink line draws a CV, folds into a paper plane that flies off, then settles into a tick inside a circle">
 </p>
 
 <h1 align="center">Job Buddy</h1>

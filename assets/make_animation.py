@@ -1,11 +1,11 @@
-"""Draws assets/job-buddy.gif: one line becomes a CV, a paper plane, then a tick.
-Run: uv run --with pillow assets/make_gif.py"""
+"""Draws assets/job-buddy.webp: one line becomes a CV, a paper plane, then a tick.
+Run: uv run --with pillow assets/make_animation.py"""
 import math
 from pathlib import Path
 from PIL import Image, ImageDraw
 
-W, H, S, MS, M = 420, 170, 4, 40, 420  # size, supersampling, ms per frame, points in the line
-PAPER, INK = (246, 245, 241), (31, 42, 48)
+W, H, K, S, MS, M = 420, 170, 3, 9, 40, 420  # size, output scale, drawing scale, ms per frame, points in the line
+PAPER, INK = (252, 250, 246), (31, 42, 48)
 SAGE, BLUE, SAND = (190, 214, 200), (188, 207, 228), (233, 214, 180)
 
 def ease(t): t = min(max(t, 0), 1); return t * t * t * (t * (6 * t - 15) + 10)
@@ -75,15 +75,10 @@ def frame(f):
     w = 1.45 * S
     d.line([(x * S, y * S) for x, y in line], fill=INK, width=round(2 * w), joint="curve")
     for x, y in line: d.ellipse([x * S - w, y * S - w, x * S + w, y * S + w], fill=INK)
-    return im.resize((W, H), Image.LANCZOS)
+    return im.resize((W * K, H * K), Image.LANCZOS)
 
 if __name__ == "__main__":
     ims = [frame(f) for f in range(N)]
-    # one shared palette, so colours don't flicker between frames
-    pick = range(0, N, 12); sheet = Image.new("RGB", (W, H * len(pick)))
-    for i, f in enumerate(pick): sheet.paste(ims[f], (0, H * i))
-    pal = sheet.quantize(64, dither=Image.Dither.NONE)
-    out = [i.quantize(palette=pal, dither=Image.Dither.NONE) for i in ims]
-    dest = Path(__file__).with_name("job-buddy.gif")
-    out[0].save(dest, save_all=True, append_images=out[1:], duration=MS, loop=0, optimize=True)
+    dest = Path(__file__).with_name("job-buddy.webp")
+    ims[0].save(dest, save_all=True, append_images=ims[1:], duration=MS, loop=0, quality=80, method=4)
     print(dest.name, dest.stat().st_size // 1024, "KB", N, "frames")
