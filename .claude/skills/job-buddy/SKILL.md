@@ -46,7 +46,7 @@ Open each candidate, starting from its listing `url`, and follow it to the emplo
 - are closed, or missing from the employer's own site
 - need an account, if the user doesn't want those
 - have a must-have the CV doesn't meet
-- are not open to the user's country, or pay below their minimum
+- are not open to the user's country, or pay below their minimum. Trust the ad's own text over the board's location label; they sometimes disagree
 
 Then show 10 to 15 jobs in a numbered table: title, company, location, contract, pay, why it fits, anything to know, the listing link and the board it came from. Ask which to apply for.
 
