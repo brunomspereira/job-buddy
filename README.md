@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/job-buddy.gif" width="360" alt="A white bunny types on a laptop. A paper plane loops up out of it and flies away, the bunny cheers, and a Sent! bubble pops up">
+  <img src="assets/job-buddy.gif" width="420" alt="A single flowing ink line draws a CV, folds into a paper plane that flies off, then settles into a tick inside a circle">
 </p>
 
 <h1 align="center">Job Buddy</h1>
