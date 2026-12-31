@@ -57,12 +57,21 @@ Then show 10 to 15 jobs in a numbered table: title, company, location, contract,
 
 Ask once, before the first application: is it fine to accept each employer's applicant privacy terms and to send without a check of each one? If not, stop before every submit button.
 
-Use the user's own Chrome through the Claude in Chrome extension; other browsers get blocked more often. If it isn't connected, help them set it up. Then for each approved job:
+Use the user's own Chrome through the Claude in Chrome extension; other browsers get blocked more often. If it isn't connected, help them set it up.
 
-1. Fill in the form, attach the right CV, and write a short letter if there is room for one. Tie it to that job and use CV facts only.
-2. Read the values back from the page, because some fields silently ignore input.
-3. Submit, wait for the confirmation, then run `python3 jobs.py mark URL applied` with the listing `url`.
-4. If something is missing, leave the tab open and move on. Collect the questions and ask them together.
+You are in charge; sub-agents fill in the forms side by side, and you check and send. For one or two jobs, or if you can't start sub-agents, do the same steps yourself.
+
+1. Write `my-data/facts.md`: CV facts, the user's own answers and stories, the CV's path, and things that must never be claimed. Leave the phone number out.
+2. Open each approved form in its own tab and skim what it asks. Skip ones that need an account. Ask the user about anything the facts don't cover, in one go. If they don't care about "why us" questions, answer from how the job fits their experience, without claiming enthusiasm.
+3. Start one sub-agent per form, all in the same message, on a quick model (`model: "sonnet"`). Each one knows nothing yet, so tell it:
+   - its tab ID and link, and to never touch another tab
+   - to read `my-data/facts.md` first and use nothing else, plus the phone number if the form requires it
+   - the rules at the top of this file, and to leave blank and flag anything it isn't sure of
+   - to attach the CV first, because uploading can clear other fields
+   - to read every value back, **not to submit**, and to report all final answers, blanks and flags
+4. When one reports back, look at the page yourself: every answer against the facts, the CV attached, each dropdown really chosen, optional consents left off. Fix what's wrong.
+5. Submit, wait for the confirmation, then run `python3 jobs.py mark URL applied` with the listing `url`. If nothing seems to happen, check whether it was sent before clicking again.
+6. If something is missing, leave the tab open and move on. Bring the user all the flagged questions together.
 
 For jobs the user turns down, or that can't be done, run `python3 jobs.py mark URL rejected` so they don't come back.
 
